@@ -11,7 +11,7 @@
 <option value="{{ $id }}">{{ $name }}</option>
 @endforeach
 </select></div>
-@if($kind==='sale')<div><label>Table</label><input name="table_name"></div><div><label>Waiter</label><input name="waiter"></div>@endif</div>
+@if($kind==='sale')<div><label>Table</label><input name="table_name" list="table-list" value="{{ old('table_name',request('table')) }}"><datalist id="table-list">@foreach($tables as $t)<option value="{{ $t }}">@endforeach</datalist></div><div><label>Waiter</label><input name="waiter"></div>@endif</div>
 @if($kind==='sale')
 <h2>Product menu</h2>
 <div class="fields">
@@ -28,9 +28,9 @@
 <p><button type="button" id="add-line" class="quiet">Add item</button></p>
 <div class="fields"><div><label>Discount amount</label><input name="discount" id="discount" type="number" min="0" step=".01" value="0"></div>
 @if($kind!=='purchase')<div><label>VAT %</label><input name="vat_rate" id="vat" type="number" min="0" max="100" step=".01" value="0"></div>@endif
-<div><label>Paid amount</label><input name="paid" type="number" min="0" step=".01" value="0"></div>
+<div><label>Paid amount</label><input name="paid" id="paid" type="number" min="0" step=".01" value="0"></div>
 <div><label>Remarks</label><input name="remarks"></div></div>
-<p class="metric">Total <span id="total">0.00</span></p>
+<p class="metric">Total <span id="total">0.00</span> <button type="button" class="quiet" onclick="document.getElementById('paid').value=document.getElementById('total').textContent">Paid in full</button></p>
 @if($kind==='sale')<label><input type="checkbox" name="kitchen" value="1"> Send kitchen order</label>@endif
 <p><button>Save {{ $kind }}</button></p></form>
 @endsection

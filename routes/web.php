@@ -55,6 +55,7 @@ Route::middleware('auth')->group(function(){
     Route::post('/finance',[R::class,'financeSave']);
     Route::get('/employee-entries',[R::class,'employees'])->name('employee.entries');
     Route::post('/employee-entries',[R::class,'employeeSave']);
+    Route::get('/tables',[R::class,'tables'])->name('tables');
     Route::get('/kitchen',[R::class,'kitchen'])->name('kitchen');
     Route::post('/kitchen/{id}',[R::class,'kitchenUpdate'])->whereNumber('id');
     Route::get('/reports',[R::class,'reports'])->name('reports');

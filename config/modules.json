@@ -175,5 +175,11 @@
     "Asset subcategories",
     "name:s",
     "category_id:ref(asset_categories)?"
+  ],
+  "dining_tables": [
+    "Dining tables",
+    "name:s",
+    "seats:q?",
+    "active:b"
   ]
 }

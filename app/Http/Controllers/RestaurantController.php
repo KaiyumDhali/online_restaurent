@@ -20,12 +20,28 @@ class RestaurantController extends Controller {
         return $rules;
     }
     public function home() {
-        return view('home',['stats'=>[
-            'Sales today'=>DB::table('documents')->where('kind','sale')->whereDate('document_date',today())->sum('total'),
-            'Purchases today'=>DB::table('documents')->where('kind','purchase')->whereDate('document_date',today())->sum('total'),
-            'Products'=>DB::table('products')->count(),
-            'Pending kitchen'=>DB::table('kitchen_orders')->where('status','Pending')->count()
-        ]]);
+        $sales=fn()=>DB::table('documents')->where('kind','sale')->whereDate('document_date',today());
+        return view('home',[
+            'stats'=>['Sales today'=>$sales()->sum('total'),'Received today'=>$sales()->sum('paid'),
+                'Unpaid today'=>max(0,$sales()->sum('total')-$sales()->sum('paid')),
+                'Purchases today'=>DB::table('documents')->where('kind','purchase')->whereDate('document_date',today())->sum('total')],
+            'pending'=>DB::table('kitchen_orders')->where('status','!=','Completed')->count(),
+            'low'=>DB::table('products as p')->leftJoin('stock_movements as m','m.product_id','=','p.id')
+                ->where('p.active',1)->where('p.minimum_quantity','>',0)->groupBy('p.id','p.name','p.minimum_quantity')
+                ->select('p.name','p.minimum_quantity')->selectRaw('COALESCE(SUM(m.quantity),0) as balance')
+                ->havingRaw('COALESCE(SUM(m.quantity),0) <= p.minimum_quantity')->limit(8)->get(),
+            'top'=>DB::table('document_lines as l')->join('documents as d','d.id','=','l.document_id')->join('products as p','p.id','=','l.product_id')
+                ->where('d.kind','sale')->whereDate('d.document_date',today())->groupBy('p.id','p.name')
+                ->select('p.name')->selectRaw('SUM(l.quantity) as qty')->orderByDesc('qty')->limit(5)->get(),
+            'bookings'=>DB::table('reservations')->whereDate('reserved_at',today())->orderBy('reserved_at')->limit(8)->get(),
+        ]);
+    }
+    public function tables() {
+        return view('floor',[
+            'tables'=>DB::table('dining_tables')->where('active',1)->orderBy('name')->get(),
+            'busy'=>DB::table('kitchen_orders')->where('status','!=','Completed')->whereNotNull('table_name')->pluck('table_name')->all(),
+            'booked'=>DB::table('reservations')->whereDate('reserved_at',today())->pluck('table_name')->all(),
+        ]);
     }
     public function index(string $module) {
         $d=$this->definition($module);
@@ -136,6 +152,7 @@ class RestaurantController extends Controller {
         return view('document-form',['kind'=>$kind,'products'=>$products,
             'categories'=>DB::table('categories')->orderBy('name')->pluck('name','id'),
             'locations'=>DB::table('locations')->orderBy('name')->pluck('name','id'),
+            'tables'=>DB::table('dining_tables')->where('active',1)->orderBy('name')->pluck('name'),
             'parties'=>DB::table($kind!=='purchase'?'customers':'suppliers')->orderBy('name')->pluck('name','id')]);
     }
     public function documentSave(Request $r,string $kind,RestaurantService $service) {
@@ -241,7 +258,7 @@ class RestaurantController extends Controller {
         return redirect()->route('employee.entries')->with('message','Entry saved.');
     }
     public function kitchen() {
-        return view('kitchen',['rows'=>DB::table('kitchen_orders')->join('products','products.id','=','kitchen_orders.product_id')->select('kitchen_orders.*','products.name')->orderByDesc('kitchen_orders.id')->paginate(25)]);
+        return view('kitchen',['rows'=>DB::table('kitchen_orders')->join('products','products.id','=','kitchen_orders.product_id')->select('kitchen_orders.*','products.name')->where('status','!=','Completed')->orderBy('kitchen_orders.id')->paginate(30)]);
     }
     public function kitchenUpdate(Request $r,int $id) {
         $data=$r->validate(['status'=>'required|in:Pending,Preparing,Ready,Completed']);
