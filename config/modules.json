@@ -1,0 +1,179 @@
+{
+  "categories": [
+    "Categories",
+    "name:s",
+    "sales_category:b"
+  ],
+  "units": [
+    "Units",
+    "name:s"
+  ],
+  "brands": [
+    "Brands",
+    "name:s"
+  ],
+  "locations": [
+    "Stock locations",
+    "name:s",
+    "warehouse:s?",
+    "floor:s?",
+    "room:s?"
+  ],
+  "products": [
+    "Products",
+    "name:s",
+    "code:s?",
+    "category_id:ref(categories)?",
+    "unit_id:ref(units)?",
+    "brand_id:ref(brands)?",
+    "purchase_price:m",
+    "sale_price:m",
+    "minimum_quantity:q",
+    "saleable:b",
+    "purchaseable:b",
+    "producible:b",
+    "description:text?",
+    "taxable:b",
+    "kitchen_item:b",
+    "consumable:b",
+    "size:s?",
+    "color:s?",
+    "active:b"
+  ],
+  "customers": [
+    "Customers",
+    "name:s",
+    "phone:s?",
+    "email:s?",
+    "address:text?"
+  ],
+  "suppliers": [
+    "Suppliers",
+    "name:s",
+    "phone:s?",
+    "email:s?",
+    "address:text?"
+  ],
+  "employees": [
+    "Employees",
+    "name:s",
+    "department:s?",
+    "designation:s?",
+    "phone:s?",
+    "address:text?",
+    "email:s?",
+    "joining_at:dt?",
+    "salary:m?"
+  ],
+  "banks": [
+    "Bank accounts",
+    "name:s",
+    "account_number:s?",
+    "bank_name:s?"
+  ],
+  "expense_titles": [
+    "Expense titles",
+    "name:s"
+  ],
+  "income_titles": [
+    "Income titles",
+    "name:s"
+  ],
+  "asset_categories": [
+    "Asset categories",
+    "name:s"
+  ],
+  "assets": [
+    "Assets",
+    "name:s",
+    "category_id:ref(asset_categories)?",
+    "quantity:q",
+    "value:m",
+    "code:s?",
+    "article_number:s?",
+    "subcategory_id:ref(asset_subcategories)?",
+    "supplier_id:ref(suppliers)?",
+    "brand_id:ref(brands)?",
+    "unit:s?",
+    "sale_price:m?",
+    "description:text?",
+    "minimum_quantity:q?"
+  ],
+  "reservation_settings": [
+    "Reservation settings",
+    "name:s",
+    "capacity:q",
+    "type:s?",
+    "price:m?",
+    "discount:m?",
+    "description:text?"
+  ],
+  "reservations": [
+    "Reservations",
+    "name:s",
+    "customer_id:ref(customers)?",
+    "table_name:s",
+    "reserved_at:dt",
+    "guests:q",
+    "status:s",
+    "ends_at:dt?",
+    "unit_price:m?",
+    "discount:m?",
+    "remarks:text?"
+  ],
+  "company": [
+    "Company information",
+    "name:s",
+    "address:text?",
+    "phone:s",
+    "email:s",
+    "proprietor:s?",
+    "vat_number:s?",
+    "trade_license:s?",
+    "tin_number:s?",
+    "website:s?",
+    "fax:s?",
+    "vat_rate:m?"
+  ],
+  "recipes": [
+    "Bill of materials",
+    "name:s",
+    "product_id:ref(products)",
+    "ingredient_id:ref(products)",
+    "quantity:q"
+  ],
+  "production_titles": [
+    "Production cost titles",
+    "name:s"
+  ],
+  "ledger_titles": [
+    "Employee ledger titles",
+    "name:s"
+  ],
+  "food_sets": [
+    "Set menus",
+    "name:s",
+    "price:m"
+  ],
+  "food_set_items": [
+    "Set menu items",
+    "name:s",
+    "set_id:ref(food_sets)",
+    "product_id:ref(products)",
+    "quantity:q"
+  ],
+  "departments": [
+    "Departments",
+    "name:s"
+  ],
+  "designations": [
+    "Designations",
+    "name:s",
+    "department_id:ref(departments)?"
+  ],
+  "asset_subcategories": [
+    "Asset subcategories",
+    "name:s",
+    "category_id:ref(asset_categories)?"
+  ]
+}
